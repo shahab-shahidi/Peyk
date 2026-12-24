@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="pkBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+    <linearGradient id="pkGloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pkPlane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="16" width="112" height="104" rx="29" fill="#172554"/>
+  <rect x="8" y="8" width="112" height="104" rx="29" fill="url(#pkBg)"/>
+  <path d="M34 11 H94 C107 11 117 21 117 34 V52 C88 62 40 62 11 52 V34 C11 21 21 11 34 11 Z" fill="url(#pkGloss)"/>
+  <path d="M27 63 L98 31 C101 30 103 33 101 36 L82 91 C81 94 77 95 74 93 L56 79 L44 89 C42 91 39 89 39 86 L41 72 L27 67 C24 66 24 64 27 63 Z" fill="#1e3a8a" opacity="0.35" transform="translate(0, 4)"/>
+  <path d="M27 61 L98 29 C101 28 103 31 101 34 L82 89 C81 92 77 93 74 91 L56 77 L44 87 C42 89 39 87 39 84 L41 70 L27 65 C24 64 24 62 27 61 Z" fill="url(#pkPlane)"/>
+  <path d="M97 32 L41 70 L56 77 Z" fill="#bfdbfe"/>
+  <path d="M41 70 L44 86 L56 77 Z" fill="#93c5fd"/>
+  <circle cx="94" cy="86" r="5" fill="#fde047" opacity="0.95"/>
+</svg>

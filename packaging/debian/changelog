@@ -1,0 +1,7 @@
+peyk (1.0.0-1ubuntu1) noble; urgency=medium
+
+  * Initial stable release of Peyk 1.0.0.
+  * Unified multi-account inbox, real-time IMAP IDLE, Snooze, Smart Filters,
+    localized calendar, official country observances, 15 languages, and AI assistant.
+
+ -- Shahab Shahidi <shahab.shahidi@gmail.com>  Wed, 23 Dec 2026 12:00:00 +0100

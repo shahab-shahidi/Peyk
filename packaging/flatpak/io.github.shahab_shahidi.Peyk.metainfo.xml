@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.shahab_shahidi.Peyk</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>Peyk</name>
+  <name xml:lang="fa">پیک</name>
+  <name xml:lang="ar">بيك</name>
+  <name xml:lang="ru">Пейк</name>
+
+  <summary>Modern, fast, private desktop email client with calendar and AI assistant</summary>
+  <summary xml:lang="fa">کلاینت ایمیل دسکتاپ مدرن، سریع و محلی با تقویم بومی و دستیار هوش مصنوعی</summary>
+
+  <developer id="io.github.shahab_shahidi">
+    <name>Shahab Shahidi</name>
+  </developer>
+
+  <description>
+    <p>
+      Peyk is a lightweight, privacy-first desktop email client built for Linux, Windows, and macOS.
+      All emails, calendars, and AI chat histories are stored locally on your machine with zero cloud middlemen.
+    </p>
+    <p>Key features:</p>
+    <ul>
+      <li>Multi-account unified inbox with smart cross-account deduplication and drag-and-drop account ordering</li>
+      <li>Ultra-fast two-pass delta sync, real-time IMAP IDLE push, and instant direct-to-Downloads attachments</li>
+      <li>20 curated light, expressive, and true dark studio themes with full 15-language localization</li>
+      <li>Email Snooze, customizable Smart Filters synced to Gmail/IMAP labels, and localized weekly/monthly calendar</li>
+      <li>Multi-calendar observances supporting 25+ countries, built-in Astronomical Calendar, and custom URL / local .ics files with auto-translation</li>
+      <li>Integrated multi-provider AI assistant (Ollama, Gemini, Groq, OpenRouter, DeepSeek, ChatGPT, Claude, GapGPT), resilient free translator, and built-in HTTP/SOCKS5 proxy</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.shahab_shahidi.Peyk.desktop</launchable>
+  <icon type="stock">peyk</icon>
+  <icon type="local" width="256" height="256">/usr/share/icons/hicolor/256x256/apps/peyk.png</icon>
+
+  <categories>
+    <category>Network</category>
+    <category>Email</category>
+  </categories>
+
+  <keywords>
+    <keyword>email</keyword>
+    <keyword>mail</keyword>
+    <keyword>imap</keyword>
+    <keyword>calendar</keyword>
+    <keyword>ai</keyword>
+    <keyword>peyk</keyword>
+  </keywords>
+
+  <url type="homepage">https://github.com/shahab-shahidi/Peyk</url>
+  <url type="bugtracker">https://github.com/shahab-shahidi/Peyk/issues</url>
+  <url type="vcs-browser">https://github.com/shahab-shahidi/Peyk</url>
+
+  <provides>
+    <binary>peyk</binary>
+  </provides>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="1.0.0" date="2026-12-24">
+      <description>
+        <p>Initial stable release of Peyk 1.0.0:</p>
+        <ul>
+          <li>Unified multi-account inbox with two-pass delta sync, real-time IMAP IDLE push, and Email Snooze</li>
+          <li>20 light, expressive, and dark themes + 15-language UI localization (RTL and LTR)</li>
+          <li>Click-to-edit localized calendar (Jalali, Hijri, Gregorian, and more) with optional Google Calendar two-way sync</li>
+          <li>Multi-calendar observances including built-in Astronomical Calendar and custom URL / .ics file support</li>
+          <li>8 AI providers (including offline Ollama) with resilient free email translation and 1-click Web Chat bridge</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

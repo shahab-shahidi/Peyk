@@ -1,0 +1,160 @@
+name: Build & Publish Peyk Release (Linux, Windows, macOS)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  linux-rpm-deb-appimage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Linux packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev rpm desktop-file-utils appstream
+      - name: Build .deb package
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${VERSION:-1.0.0}"
+          mkdir -p stage/DEBIAN stage/opt/peyk/static stage/usr/bin stage/usr/share/applications stage/usr/share/metainfo stage/etc/xdg/autostart stage/usr/share/pixmaps
+          cp server.py peyk_launcher.py requirements.txt README.md INSTALL-GUIDE-FA.txt LICENSE stage/opt/peyk/
+          install -m755 run.sh stage/opt/peyk/run.sh
+          cp static/index.html static/manifest.json static/sw.js static/icon-*.png stage/opt/peyk/static/
+          ln -s /opt/peyk/run.sh stage/usr/bin/peyk
+          cp packaging/linux/peyk.desktop stage/usr/share/applications/peyk.desktop
+          cp packaging/linux/peyk.metainfo.xml stage/usr/share/metainfo/peyk.metainfo.xml
+          cp packaging/linux/peyk-daemon.desktop stage/etc/xdg/autostart/peyk-daemon.desktop
+          for sz in 48 64 128 256 512; do
+            mkdir -p "stage/usr/share/icons/hicolor/${sz}x${sz}/apps"
+            cp "static/icon-${sz}.png" "stage/usr/share/icons/hicolor/${sz}x${sz}/apps/peyk.png"
+          done
+          cp static/icon-256.png stage/usr/share/pixmaps/peyk.png
+          python3 -c '
+          import os, pathlib
+          v = os.environ.get("VERSION", "1.0.0")
+          pathlib.Path("stage/DEBIAN/control").write_text(
+              f"Package: peyk\n"
+              f"Version: {v}-1\n"
+              f"Section: mail\n"
+              f"Priority: optional\n"
+              f"Architecture: all\n"
+              f"Depends: python3, python3-venv\n"
+              f"Recommends: libnotify-bin, curl, xdg-utils\n"
+              f"Homepage: https://github.com/shahab-shahidi/Peyk\n"
+              f"Maintainer: Shahab Shahidi <shahab.shahidi@gmail.com>\n"
+              f"Description: Modern, fast, private desktop email client with calendar and AI assistant\n"
+              f" Peyk is a lightweight, privacy-first desktop email client built for Linux.\n"
+          )
+          '
+          chmod 644 stage/DEBIAN/control
+          dpkg-deb --build --root-owner-group stage "peyk_${VERSION}-1_all.deb"
+      - name: Build .rpm package
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${VERSION:-1.0.0}"
+          mkdir -p ~/rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+          git archive --format=tar.gz --prefix="peyk-${VERSION}/" HEAD -o ~/rpmbuild/SOURCES/"peyk-${VERSION}.tar.gz"
+          cp packaging/linux/peyk.spec ~/rpmbuild/SPECS/peyk.spec
+          sed -i "s/^Version:.*/Version:        ${VERSION}/" ~/rpmbuild/SPECS/peyk.spec
+          rpmbuild -ba ~/rpmbuild/SPECS/peyk.spec
+          cp ~/rpmbuild/RPMS/noarch/*.rpm ./
+          cp ~/rpmbuild/SRPMS/*.src.rpm ./
+      - name: Build Universal Linux AppImage
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${VERSION:-1.0.0}"
+          bash packaging/appimage/build-appimage.sh "${VERSION}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: |
+            *.deb
+            *.rpm
+            *.AppImage
+
+  linux-flatpak:
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-24.08
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Flatpak bundle
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${VERSION:-1.0.0}"
+          flatpak-builder --force-clean --repo=flatpak-repo flatpak-build packaging/flatpak/io.github.shahab_shahidi.Peyk.yml
+          flatpak build-bundle flatpak-repo "Peyk-${VERSION}-x86_64.flatpak" io.github.shahab_shahidi.Peyk --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-flatpak
+          path: '*.flatpak'
+
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build Windows Portable & Setup Installer (.exe)
+        shell: pwsh
+        run: |
+          choco install innosetup -y
+          ./packaging/windows/build-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-binaries
+          path: dist-win/*
+
+  macos-dmg:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            arch: arm64
+            optional: false
+          - os: macos-15-intel
+            arch: x86_64
+            optional: true
+    continue-on-error: ${{ matrix.optional }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build macOS .app & .dmg
+        run: bash packaging/macos/build-macos.sh ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.arch }}
+          path: dist-mac/*.dmg
+
+  publish-release:
+    needs: [linux-rpm-deb-appimage, linux-flatpak, windows-exe, macos-dmg]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Generate SHA256SUMS
+        working-directory: release-assets
+        run: sha256sum * > SHA256SUMS.txt
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*

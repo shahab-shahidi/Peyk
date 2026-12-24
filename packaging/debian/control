@@ -1,0 +1,15 @@
+Source: peyk
+Section: mail
+Priority: optional
+Maintainer: Shahab Shahidi <shahab.shahidi@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/shahab-shahidi/Peyk
+
+Package: peyk
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-venv
+Recommends: libnotify-bin, curl, xdg-utils
+Description: Modern, fast, private desktop email client with calendar and AI assistant
+ Peyk is a lightweight, privacy-first desktop email client built for Linux.
+ All emails, calendars, and AI chat histories are stored locally on your machine.
