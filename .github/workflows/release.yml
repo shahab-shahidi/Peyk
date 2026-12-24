@@ -118,21 +118,23 @@ jobs:
           path: dist-win/*
 
   macos-dmg:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Build macOS .app & .dmg
-        run: bash packaging/macos/build-macos.sh arm64
+        run: |
+          ARCH_NAME="$(uname -m)"
+          bash packaging/macos/build-macos.sh "${ARCH_NAME}"
       - uses: actions/upload-artifact@v4
         with:
-          name: macos-arm64
+          name: macos-dmg
           path: dist-mac/*.dmg
 
   publish-release:
-    needs: [linux-rpm-deb-appimage, windows-exe, macos-dmg]
+    needs: [linux-rpm-deb-appimage, windows-exe]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
@@ -145,6 +147,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: linux-flatpak
+          path: release-assets
+      - name: Try attaching macOS DMG if built
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-dmg
           path: release-assets
       - name: Generate SHA256SUMS
         working-directory: release-assets
