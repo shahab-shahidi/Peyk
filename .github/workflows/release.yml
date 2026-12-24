@@ -89,16 +89,18 @@ jobs:
       options: --privileged
     steps:
       - uses: actions/checkout@v4
+      - name: Initialize machine-id
+        run: |
+          if [ ! -f /etc/machine-id ]; then
+            systemd-machine-id-setup || dbus-uuidgen > /etc/machine-id
+          fi
       - name: Build Flatpak bundle
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           VERSION="${VERSION:-1.0.0}"
           flatpak-builder --force-clean --repo=flatpak-repo flatpak-build packaging/flatpak/io.github.shahab_shahidi.Peyk.yml
           flatpak build-bundle flatpak-repo "Peyk-${VERSION}-x86_64.flatpak" io.github.shahab_shahidi.Peyk --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo
-      - uses: actions/upload-artifact@v4
-        with:
-          name: linux-flatpak
-          path: '*.flatpak'
+
 
   windows-exe:
     runs-on: windows-latest
