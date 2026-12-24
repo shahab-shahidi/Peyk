@@ -1,0 +1,13 @@
+peyk (1.0.1-1ubuntu1) noble; urgency=medium
+
+  * Sharp native Wayland rendering on Linux (Ubuntu/Fedora/KDE) and HiDPI
+    Per-Monitor V2 support on Windows and Retina macOS.
+  * Exact 80% logical centered window geometry across Linux, Windows, and macOS.
+
+ -- Shahab Shahidi <shahab.shahidi@gmail.com>  Thu, 24 Dec 2026 16:30:00 +0100
+
+peyk (1.0.0-1ubuntu1) noble; urgency=medium
+
+  * Initial stable release of Peyk 1.0.0.
+
+ -- Shahab Shahidi <shahab.shahidi@gmail.com>  Wed, 23 Dec 2026 12:00:00 +0100

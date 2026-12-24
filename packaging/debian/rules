@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -dm755 debian/peyk/opt/peyk/static debian/peyk/usr/bin \
+	  debian/peyk/usr/share/applications debian/peyk/usr/share/metainfo \
+	  debian/peyk/etc/xdg/autostart debian/peyk/usr/share/pixmaps \
+	  debian/peyk/usr/share/icons/hicolor/48x48/apps \
+	  debian/peyk/usr/share/icons/hicolor/64x64/apps \
+	  debian/peyk/usr/share/icons/hicolor/128x128/apps \
+	  debian/peyk/usr/share/icons/hicolor/256x256/apps \
+	  debian/peyk/usr/share/icons/hicolor/512x512/apps
+	install -m644 server.py peyk_launcher.py requirements.txt README.md INSTALL-GUIDE-FA.txt LICENSE debian/peyk/opt/peyk/
+	install -m755 run.sh debian/peyk/opt/peyk/run.sh
+	install -m644 static/index.html static/manifest.json static/sw.js static/icon-*.png debian/peyk/opt/peyk/static/
+	ln -s /opt/peyk/run.sh debian/peyk/usr/bin/peyk
+	install -m644 packaging/linux/peyk.desktop debian/peyk/usr/share/applications/peyk.desktop
+	install -m644 packaging/linux/peyk.metainfo.xml debian/peyk/usr/share/metainfo/peyk.metainfo.xml
+	install -m644 packaging/linux/peyk-daemon.desktop debian/peyk/etc/xdg/autostart/peyk-daemon.desktop
+	install -m644 static/icon-48.png debian/peyk/usr/share/icons/hicolor/48x48/apps/peyk.png
+	install -m644 static/icon-64.png debian/peyk/usr/share/icons/hicolor/64x64/apps/peyk.png
+	install -m644 static/icon-128.png debian/peyk/usr/share/icons/hicolor/128x128/apps/peyk.png
+	install -m644 static/icon-256.png debian/peyk/usr/share/icons/hicolor/256x256/apps/peyk.png
+	install -m644 static/icon-512.png debian/peyk/usr/share/icons/hicolor/512x512/apps/peyk.png
+	install -m644 static/icon-256.png debian/peyk/usr/share/pixmaps/peyk.png

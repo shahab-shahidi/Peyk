@@ -1,0 +1,15 @@
+PackageIdentifier: ShahabShahidi.Peyk
+PackageVersion: 1.0.1
+PackageLocale: en-US
+Publisher: Shahab Shahidi
+PackageName: Peyk
+PackageUrl: https://github.com/shahab-shahidi/Peyk
+License: MIT
+ShortDescription: Modern, fast, private desktop email client with calendar and AI assistant
+InstallerType: inno
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/shahab-shahidi/Peyk/releases/download/v1.0.1/Peyk-Setup-1.0.1.exe
+    InstallerSha256: REPLACE_WITH_RELEASE_SHA256
+ManifestType: singleton
+ManifestVersion: 1.6.0

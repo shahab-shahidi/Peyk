@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Peyk
+GenericName=Peyk Mail
+Comment=Modern local multi-account desktop email client with instant IMAP IDLE, calendar, and AI assistant
+Exec=peyk
+Icon=io.github.shahab_shahidi.Peyk
+Terminal=false
+Categories=Network;Email;
+Keywords=Email;Mail;Gmail;Peyk;ایمیل;نامه;Почта;Retpoŝto;메일;
+StartupNotify=true
+StartupWMClass=Peyk

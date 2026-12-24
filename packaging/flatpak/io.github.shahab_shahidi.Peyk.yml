@@ -1,0 +1,39 @@
+app-id: io.github.shahab_shahidi.Peyk
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: peyk
+
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --filesystem=xdg-download
+
+modules:
+  - name: peyk
+    buildsystem: simple
+    build-options:
+      build-args:
+        - --share=network
+    build-commands:
+      - python3 -m pip install --no-cache-dir --prefix=/app -r requirements.txt
+      - install -dm755 /app/bin /app/share/peyk/static
+      - install -m644 server.py peyk_launcher.py requirements.txt /app/share/peyk/
+      - install -m644 static/index.html static/manifest.json static/sw.js static/icon-*.png /app/share/peyk/static/
+      - printf '#!/bin/sh\nexec python3 /app/share/peyk/peyk_launcher.py "$@"\n' > /app/bin/peyk
+      - chmod +x /app/bin/peyk
+      - install -Dm644 packaging/flatpak/io.github.shahab_shahidi.Peyk.desktop /app/share/applications/io.github.shahab_shahidi.Peyk.desktop
+      - install -Dm644 packaging/flatpak/io.github.shahab_shahidi.Peyk.metainfo.xml /app/share/metainfo/io.github.shahab_shahidi.Peyk.metainfo.xml
+      - install -Dm644 static/icon-48.png /app/share/icons/hicolor/48x48/apps/io.github.shahab_shahidi.Peyk.png
+      - install -Dm644 static/icon-64.png /app/share/icons/hicolor/64x64/apps/io.github.shahab_shahidi.Peyk.png
+      - install -Dm644 static/icon-128.png /app/share/icons/hicolor/128x128/apps/io.github.shahab_shahidi.Peyk.png
+      - install -Dm644 static/icon-256.png /app/share/icons/hicolor/256x256/apps/io.github.shahab_shahidi.Peyk.png
+      - install -Dm644 static/icon-512.png /app/share/icons/hicolor/512x512/apps/io.github.shahab_shahidi.Peyk.png
+    sources:
+      - type: dir
+        path: ../..

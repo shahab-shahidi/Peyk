@@ -1,0 +1,27 @@
+# Maintainer: Shahab Shahidi <shahab.shahidi@gmail.com>
+pkgname=peyk
+pkgver=1.0.1
+pkgrel=1
+pkgdesc="Modern, fast, private desktop email client with calendar and AI assistant"
+arch=('any')
+url="https://github.com/shahab-shahidi/Peyk"
+license=('MIT')
+depends=('python' 'python-fastapi' 'uvicorn' 'python-multipart' 'xdg-utils')
+optdepends=('libnotify: desktop notifications' 'chromium: standalone app window')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/shahab-shahidi/Peyk/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  cd "$srcdir/Peyk-$pkgver"
+  install -dm755 "$pkgdir/opt/peyk/static" "$pkgdir/usr/bin"
+  install -m644 server.py peyk_launcher.py requirements.txt README.md LICENSE "$pkgdir/opt/peyk/"
+  install -m755 run.sh "$pkgdir/opt/peyk/run.sh"
+  install -m644 static/index.html static/manifest.json static/sw.js static/icon-*.png "$pkgdir/opt/peyk/static/"
+  ln -s /opt/peyk/run.sh "$pkgdir/usr/bin/peyk"
+  install -Dm644 packaging/linux/peyk.desktop "$pkgdir/usr/share/applications/peyk.desktop"
+  install -Dm644 packaging/linux/peyk.metainfo.xml "$pkgdir/usr/share/metainfo/peyk.metainfo.xml"
+  install -Dm644 packaging/linux/peyk-daemon.desktop "$pkgdir/etc/xdg/autostart/peyk-daemon.desktop"
+  for sz in 48 64 128 256 512; do
+    install -Dm644 "static/icon-${sz}.png" "$pkgdir/usr/share/icons/hicolor/${sz}x${sz}/apps/peyk.png"
+  done
+}
