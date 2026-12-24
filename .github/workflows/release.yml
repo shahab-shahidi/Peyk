@@ -87,12 +87,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build Flatpak bundle
-        uses: flathub-infra/flatpak-github-actions@v5
+        uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
           bundle: "Peyk-x86_64.flatpak"
           manifest-path: "packaging/flatpak/io.github.shahab_shahidi.Peyk.yml"
           branch: "stable"
-          repo-name: "flatpak-repo"
+          repository-name: "flathub"
+          repository-url: "https://dl.flathub.org/repo/flathub.flatpakrepo"
           flatpak-builder-args: "--force-clean"
       - name: Rename and prepare Flatpak artifact
         run: |
@@ -103,6 +104,7 @@ jobs:
         with:
           name: linux-flatpak
           path: '*.flatpak'
+
 
 
   windows-exe:
