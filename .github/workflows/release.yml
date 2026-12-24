@@ -83,6 +83,9 @@ jobs:
 
   linux-flatpak:
     runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-24.08
+      options: --privileged
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -94,7 +97,6 @@ jobs:
           branch: "stable"
           repository-name: "flathub"
           repository-url: "https://dl.flathub.org/repo/flathub.flatpakrepo"
-          flatpak-builder-args: "--force-clean"
       - name: Rename and prepare Flatpak artifact
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
@@ -104,6 +106,7 @@ jobs:
         with:
           name: linux-flatpak
           path: '*.flatpak'
+
 
 
 
