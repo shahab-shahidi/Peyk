@@ -81,7 +81,7 @@ jobs:
             *.rpm
             *.AppImage
 
-   linux-flatpak:
+  linux-flatpak:
     runs-on: ubuntu-24.04
     continue-on-error: true
     container:
@@ -102,7 +102,6 @@ jobs:
           VERSION="${VERSION:-1.0.0}"
           xvfb-run flatpak-builder --force-clean --repo=flatpak-repo flatpak-build packaging/flatpak/io.github.shahab_shahidi.Peyk.yml
           flatpak build-bundle flatpak-repo "Peyk-${VERSION}-x86_64.flatpak" io.github.shahab_shahidi.Peyk --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo
-
 
   windows-exe:
     runs-on: windows-latest
