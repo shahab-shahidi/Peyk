@@ -83,6 +83,7 @@ jobs:
 
   linux-flatpak:
     runs-on: ubuntu-24.04
+    continue-on-error: true
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-24.08
       options: --privileged
@@ -117,32 +118,21 @@ jobs:
           path: dist-win/*
 
   macos-dmg:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: macos-14
-            arch: arm64
-            optional: false
-          - os: macos-15-intel
-            arch: x86_64
-            optional: true
-    continue-on-error: ${{ matrix.optional }}
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Build macOS .app & .dmg
-        run: bash packaging/macos/build-macos.sh ${{ matrix.arch }}
+        run: bash packaging/macos/build-macos.sh arm64
       - uses: actions/upload-artifact@v4
         with:
-          name: macos-${{ matrix.arch }}
+          name: macos-arm64
           path: dist-mac/*.dmg
 
   publish-release:
-    needs: [linux-rpm-deb-appimage, linux-flatpak, windows-exe, macos-dmg]
+    needs: [linux-rpm-deb-appimage, windows-exe, macos-dmg]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
@@ -150,6 +140,12 @@ jobs:
         with:
           path: release-assets
           merge-multiple: true
+      - name: Try attaching Flatpak if built
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-flatpak
+          path: release-assets
       - name: Generate SHA256SUMS
         working-directory: release-assets
         run: sha256sum * > SHA256SUMS.txt
