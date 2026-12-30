@@ -1,0 +1,43 @@
+cat <<'EOF' > docs/index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peyk — Desktop &amp; Local AI Productivity Client</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.65; color: #1f2937; }
+    header { border-bottom: 1px solid #e5e7eb; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+    h1 { margin: 0 0 0.5rem 0; font-size: 2rem; }
+    nav a { margin-right: 1rem; color: #0f766e; text-decoration: none; font-weight: 600; }
+    .card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.9rem; color: #4b5563; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Peyk</h1>
+    <p>Privacy-first desktop assistant supporting local and cloud AI providers with optional Google integrations.</p>
+    <nav>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="https://github.com/shahab-shahidi/Peyk">GitHub Repository</a>
+      <a href="https://github.com/shahab-shahidi/Peyk/releases/latest">Latest Release</a>
+    </nav>
+  </header>
+
+  <section class="card">
+    <h2>Overview</h2>
+    <p>Peyk runs locally and connects to user-configured AI endpoints (including Ollama, Gemini, OpenRouter, Groq, DeepSeek, OpenAI, Anthropic, and GapGPT) as well as optional Google OAuth services when explicitly authorized by the user.</p>
+  </section>
+
+  <section class="card">
+    <h2>Verification &amp; Compliance</h2>
+    <p>Review our <a href="./privacy.html">Privacy Policy</a> for full details on requested OAuth scopes, local credential storage, data retention, and Google API Services User Data Policy compliance.</p>
+  </section>
+
+  <footer>
+    Maintainer — Shahab Shahidi · Contact — <a href="mailto:shahab.shahidi@gmail.com">shahab.shahidi@gmail.com</a>
+  </footer>
+</body>
+</html>
+EOF
