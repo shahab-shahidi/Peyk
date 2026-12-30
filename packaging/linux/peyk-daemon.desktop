@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Peyk Background Sync
+Comment=Instant IMAP IDLE email sync, local calendar reminders, and desktop notifications
+Exec=/usr/bin/peyk --daemon
+Icon=/usr/share/icons/hicolor/256x256/apps/peyk.png
+Terminal=false
+X-GNOME-Autostart-enabled=true

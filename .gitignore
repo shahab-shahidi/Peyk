@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+dist/
+dist-win/
+dist-mac/
+build/
+AppDir/
+flatpak-build/
+flatpak-repo/
+dmg-stage/
+*.AppImage
+*.flatpak
+*.deb
+*.rpm
