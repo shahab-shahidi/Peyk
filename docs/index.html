@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Peyk — Local-First Desktop Email Client</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --border: #334155;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 780px; margin: 48px auto; padding: 0 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.28);
+    }
+    .hero { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; flex-wrap: wrap; }
+    .hero img { width: 64px; height: 64px; border-radius: 16px; }
+    h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+    .sub { margin: 4px 0 0; color: var(--muted); font-size: 1rem; }
+    h2 { margin-top: 28px; font-size: 1.2rem; }
+    ul { padding-left: 20px; margin: 10px 0; }
+    li { margin-bottom: 6px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    a.btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    a.btn.primary { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+    footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="hero">
+        <img src="icon.png" alt="Peyk icon" />
+        <div>
+          <h1>Peyk</h1>
+          <p class="sub">Open-source, local-first desktop email client (v1.0.34)</p>
+        </div>
+      </div>
+
+      <p>
+        Peyk is a lightweight desktop email client for Linux, Windows, and macOS.
+        Your emails, calendar events, attachments cache, and preferences are stored locally
+        on your computer in SQLite—without any intermediate cloud server operated by the developer.
+      </p>
+
+      <h2>Key Features</h2>
+      <ul>
+        <li>Unified multi-account inbox with IMAP/SMTP (Gmail connects permanently via App Password).</li>
+        <li>Native MathML/LaTeX rendering, localized calendars, prayer times, and weather overview.</li>
+        <li>Optional two-way Google Calendar sync, Google Meet link creation, and Google Contacts name sync using your own Google OAuth 2.0 credentials.</li>
+        <li>RSS &amp; arXiv feeder, daily Quran reader, multi-language vocabulary widget, and configurable AI providers (local Ollama or user-supplied API keys).</li>
+      </ul>
+
+      <div class="btns">
+        <a class="btn primary" href="https://github.com/shahab-shahidi/Peyk/releases/latest">Download Latest Release</a>
+        <a class="btn" href="https://github.com/shahab-shahidi/Peyk">Source Code on GitHub</a>
+        <a class="btn" href="privacy.html">Privacy Policy</a>
+        <a class="btn" href="terms.html">Terms of Service</a>
+      </div>
+
+      <footer>
+        <span>MIT License · Maintained by Shahab Shahidi</span>
+        <span>
+          <a href="privacy.html">Privacy Policy</a> ·
+          <a href="terms.html">Terms of Service</a> ·
+          <a href="mailto:shahab.shahidi@gmail.com">shahab.shahidi@gmail.com</a>
+        </span>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms of Service — Peyk</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --border: #334155;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .wrap { max-width: 780px; margin: 48px auto; padding: 0 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.28);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.85rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 24px; }
+    h2 { margin: 26px 0 8px; font-size: 1.18rem; }
+    p, li { color: var(--text); font-size: 0.97rem; }
+    ul { padding-left: 22px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: rgba(148, 163, 184, 0.16);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back { display: inline-block; margin-bottom: 18px; font-size: 0.92rem; font-weight: 600; }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <a class="back" href="index.html">&larr; Back to Peyk Home</a>
+      <h1>Terms of Service for Peyk</h1>
+      <p class="meta">Effective Date: December 30, 2026 · Application: Peyk Desktop Client</p>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By downloading, installing, or using Peyk ("the Software"), you agree to these Terms of Service
+        and the accompanying <a href="privacy.html">Privacy Policy</a>. If you do not agree, do not use the Software.
+      </p>
+
+      <h2>2. Open-Source License</h2>
+      <p>
+        Peyk is open-source software distributed under the
+        <a href="https://github.com/shahab-shahidi/Peyk/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.
+        You may use, copy, modify, and distribute the Software in accordance with the terms of the MIT License.
+      </p>
+
+      <h2>3. Local Software &amp; User Responsibility</h2>
+      <p>
+        Peyk operates locally on your device without a developer-operated cloud service. You are solely responsible for:
+      </p>
+      <ul>
+        <li>Maintaining the security of your device, local database (<code>peyk.db</code>), email credentials/App Passwords, AI API keys, and any Google Cloud OAuth 2.0 JSON files you configure.</li>
+        <li>Backing up any emails, calendar events, notes, or settings stored locally on your machine.</li>
+        <li>Ensuring your use of connected email, calendar, contacts, RSS, and AI services complies with each provider's applicable terms and local laws.</li>
+      </ul>
+
+      <h2>4. Third-Party Services &amp; Google APIs</h2>
+      <p>
+        Optional integrations—such as Google Calendar, Google Meet, Google Contacts (People API), IMAP/SMTP mail servers,
+        weather APIs, RSS/arXiv feeds, Quran text/audio services, and user-configured AI or translation providers—are
+        governed by the respective third-party terms and privacy policies. Peyk does not guarantee uninterrupted
+        availability or accuracy of external services.
+      </p>
+
+      <h2>5. Acceptable Use</h2>
+      <p>
+        You agree not to use Peyk for unlawful activities, spam distribution, unauthorized access to third-party
+        accounts or systems, or violation of applicable communications and data-protection regulations.
+      </p>
+
+      <h2>6. Disclaimer of Warranties</h2>
+      <p>
+        The Software is provided "AS IS", without warranty of any kind, express or implied, including but not limited
+        to the warranties of merchantability, fitness for a particular purpose, and noninfringement.
+      </p>
+
+      <h2>7. Limitation of Liability</h2>
+      <p>
+        In no event shall the authors, maintainers, or copyright holders be liable for any claim, damages, data loss,
+        or other liability, whether in an action of contract, tort, or otherwise, arising from, out of, or in connection
+        with the Software or the use or other dealings in the Software.
+      </p>
+
+      <h2>8. Changes to These Terms</h2>
+      <p>
+        These Terms may be updated occasionally as the Software evolves. Updated versions will be published on this page
+        with a revised effective date.
+      </p>
+
+      <h2>9. Contact</h2>
+      <p>
+        For questions regarding these Terms, please contact
+        <a href="mailto:shahab.shahidi@gmail.com">shahab.shahidi@gmail.com</a>
+        or open an issue on the
+        <a href="https://github.com/shahab-shahidi/Peyk/issues" target="_blank" rel="noopener">Peyk GitHub repository</a>.
+      </p>
+
+      <footer>
+        Peyk · Open-Source Desktop Email Client (MIT License) · <a href="privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
